@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Colegio Tlahtoani – Festival Fin de Ciclo "El Gran Show Man"</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.css" />
+
+<style>
+:root{
+  --bg:#f5f7fb;
+  --text:#111827;
+  --muted:#6b7280;
+
+  --blue:#0a84ff;
+  --purple:#7c3aed;
+  --green:#34c759;
+  --lime:#b7ff00;
+  --orange:#ff9f0a;
+  --yellow:#ffd166;
+  --dark-blue:#1e3a8a;
+  
+  --naranja-boleto: #FF7F3F;
+  --verde-limon: #D2F959;
+  --azul-bajito: #89CFFD;
+  --morado-boleto: #B689FF;
+  --dark: #3A3845;
+  --amarillo-vivo: #FFEB3B;
+
+  --primaria-color: #FF6B6B;
+  --primaria-dark: #E04E4E;
+  --kinder-color: #4ECDC4;
+  --kinder-dark: #36B3AA;
+
+  --shadow:0 16px 40px rgba(0,0,0,.10);
+  --radius-xl:26px;
+  --radius-lg:18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+  font-family:Inter,sans-serif;
+  background:
+    radial-gradient(500px 300px at 10% 10%, rgba(10,132,255,.15), transparent 60%),
+    radial-gradient(450px 280px at 90% 15%, rgba(124,58,237,.18), transparent 60%),
+    radial-gradient(500px 300px at 50% 95%, rgba(255,159,10,.15), transparent 60%),
+    var(--bg);
+  color:var(--text);
+}
+
+.container{
+  width:min(1100px,calc(100% - 24px));
+  margin:auto;
+  padding:14px 0 22px;
+}
+
+.topbar{
+  position:sticky;
+  top:10px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-radius:var(--radius-xl);
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  box-shadow:var(--shadow);
+  z-index:10;
+}
+
+.brand{display:flex;align-items:center;gap:10px;min-width:0;}
+
+.logo-box{
+  width:50px;height:50px;
+  border-radius:16px;
+  background:white;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  box-shadow:0 6px 14px rgba(0,0,0,.12);
+  flex:0 0 auto;
+}
+.logo-box img{width:78%;object-fit:contain;}
+
+.school{font-weight:900;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.subtitle{font-size:.85rem;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.hero{
+  margin-top:14px;
+  border-radius:var(--radius-xl);
+  overflow:hidden;
+  background:linear-gradient(135deg,#ffffff,#fff5e6);
+  box-shadow:var(--shadow);
+}
+
+.hero-inner{padding:20px;display:grid;gap:14px;}
+
+.hero-title h1{
+  font-size:clamp(1.8rem,5vw,2.8rem);
+  font-weight:900;
+  letter-spacing:-0.02em;
+  line-height:1.1;
+  background:linear-gradient(90deg,var(--blue),var(--purple),var(--orange));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.badge{
+  display:inline-block;
+  margin-top:8px;
+  padding:8px 18px;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  color:white;
+  font-weight:800;
+  font-size:.85rem;
+  letter-spacing:1px;
+  box-shadow:0 4px 12px rgba(10,132,255,.3);
+}
+
+.date-info{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.date-badge-cal{
+  background:linear-gradient(135deg,var(--orange),var(--yellow));
+  color:#2d1a00;
+  padding:8px 20px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:.9rem;
+  box-shadow:0 4px 12px rgba(255,159,10,.3);
+}
+.date-badge-loc{
+  background:linear-gradient(135deg,var(--green),var(--lime));
+  color:#1a3a0a;
+  padding:8px 20px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:.9rem;
+  box-shadow:0 4px 12px rgba(52,199,89,.3);
+}
+.date-badge-cal i, .date-badge-loc i{margin-right:6px;}
+
+.cover{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);}
+.cover img{width:100%;height:210px;object-fit:cover;display:block;}
+
+.section{margin-top:28px;}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  padding:0 6px;
+  margin-bottom:20px;
+}
+.section-head h2{
+  font-size:1.3rem;
+  font-weight:700;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  letter-spacing:-0.3px;
+}
+
+/* ESTILOS APPLE PARA EL MENÚ */
+.menu-grid{
+  display:grid;
+  gap:20px;
+}
+@media(min-width:640px){
+  .menu-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+  }
+}
+@media(min-width:960px){
+  .menu-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+}
+
+/* Apple Style Card */
+.day-card{
+  background:rgba(255,255,255,0.9);
+  backdrop-filter:blur(10px);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,0.05);
+  transition:all 0.3s cubic-bezier(0.2, 0, 0, 1);
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,0.5);
+}
+.day-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.12);
+  background:white;
+}
+
+/* Estilos específicos para cada tipo de tarjeta */
+.day-card.primaria-card .day-top{
+  background:linear-gradient(135deg, var(--primaria-color), var(--primaria-dark));
+}
+.day-card.kinder-card .day-top{
+  background:linear-gradient(135deg, var(--kinder-color), var(--kinder-dark));
+}
+
+.day-top{
+  padding:18px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:white;
+  font-weight:700;
+  font-size:1rem;
+  letter-spacing:-0.2px;
+}
+
+.mini-tag{
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(8px);
+  color:white;
+  padding:5px 14px;
+  border-radius:999px;
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:0;
+}
+
+.content{padding:20px;display:grid;gap:16px;}
+
+.apple-block{
+  background:#f8f9fc;
+  border-radius:20px;
+  padding:16px;
+  transition:all 0.2s ease;
+}
+.apple-block:hover{
+  background:#f0f2f7;
+}
+
+.apple-block-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+  font-weight:700;
+  font-size:.9rem;
+  color:#1c1c1e;
+  letter-spacing:-0.2px;
+}
+
+.apple-pill{
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:.7rem;
+  font-weight:700;
+  color:white;
+}
+.apple-pill.primaria-pill{
+  background:linear-gradient(90deg, var(--primaria-color), var(--primaria-dark));
+}
+.apple-pill.kinder-pill{
+  background:linear-gradient(90deg, var(--kinder-color), var(--kinder-dark));
+}
+
+.apple-item{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  font-size:.85rem;
+  color:#3a3a3c;
+  font-weight:500;
+  margin-bottom:10px;
+  padding:4px 0;
+}
+.apple-item i{
+  width:20px;
+  font-size:.8rem;
+}
+.apple-item.primaria-item i{
+  color:var(--primaria-color);
+}
+.apple-item.kinder-item i{
+  color:var(--kinder-color);
+}
+
+.btn-apple{
+  margin-top:12px;
+  background:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:.75rem;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  transition:all 0.2s;
+  width:fit-content;
+  box-shadow:0 1px 2px rgba(0,0,0,0.05);
+}
+.btn-apple.primaria-btn{
+  color:var(--primaria-color);
+}
+.btn-apple.primaria-btn:hover{
+  background:var(--primaria-color);
+  color:white;
+}
+.btn-apple.kinder-btn{
+  color:var(--kinder-color);
+}
+.btn-apple.kinder-btn:hover{
+  background:var(--kinder-color);
+  color:white;
+}
+.btn-apple:hover{
+  gap:12px;
+  transform:scale(1.02);
+}
+
+.mapa-wrap{
+  border-radius:var(--radius-xl);
+  overflow:hidden;
+  margin:20px 0;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+.mapa-wrap:hover {
+  transform:translateY(-4px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+.mapa-wrap img {
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:cover;
+}
+
+.btn-modern{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  color:white;
+  padding:12px 28px;
+  border-radius:999px;
+  font-weight:800;
+  text-decoration:none;
+  transition:0.2s;
+  box-shadow:0 8px 20px rgba(10,132,255,.3);
+  border:none;
+  cursor:pointer;
+}
+.btn-modern:hover{
+  transform:translateY(-3px);
+  gap:14px;
+  box-shadow:0 15px 30px rgba(10,132,255,.4);
+}
+
+/* Sección de boletos */
+.tickets-section {
+  margin-top: 28px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,0.6);
+}
+
+.tickets-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.tickets-header h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.8rem;
+  background: linear-gradient(135deg, var(--naranja-boleto), var(--morado-boleto));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 10px;
+}
+.tickets-header p {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.extra-ticket-info {
+  background: linear-gradient(135deg, #fff8e8, #fff0d8);
+  border-radius: 20px;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: center;
+  border: 2px dashed var(--naranja-boleto);
+}
+.extra-ticket-info h4 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--naranja-boleto);
+}
+.extra-ticket-info .price {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--morado-boleto);
+  margin: 10px 0;
+}
+.extra-ticket-info p {
+  color: var(--dark);
+  font-weight: 500;
+}
+
+.steps-container-boleto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.step-boleto {
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 25px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(0,0,0,.05);
+}
+.step-boleto:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,.1);
+}
+.step-boleto-1 { border-top: 5px solid var(--naranja-boleto); }
+.step-boleto-2 { border-top: 5px solid var(--verde-limon); }
+.step-boleto-3 { border-top: 5px solid var(--azul-bajito); }
+
+.step-number-boleto {
+  font-family: 'Fredoka One', cursive;
+  font-size: 3.5rem;
+  position: absolute;
+  top: 5px;
+  right: 15px;
+  opacity: 0.1;
+  line-height: 1;
+  color: var(--dark);
+}
+.step-icon-boleto {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+.step-boleto-1 .step-icon-boleto { background: var(--naranja-boleto); color: white; }
+.step-boleto-2 .step-icon-boleto { background: var(--verde-limon); color: var(--dark); }
+.step-boleto-3 .step-icon-boleto { background: var(--azul-bajito); color: white; }
+.step-boleto h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+.step-boleto p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.important-section-boleto {
+  background: linear-gradient(135deg, #fff8e8, #fff0d8);
+  border-radius: 20px;
+  padding: 25px;
+  border-left: 6px solid var(--naranja-boleto);
+}
+.important-section-boleto h3 {
+  font-family: 'Fredoka One', cursive;
+  color: var(--morado-boleto);
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+.important-list-boleto {
+  list-style-type: none;
+  padding: 0;
+}
+.important-list-boleto li {
+  padding: 8px 0;
+  padding-left: 30px;
+  position: relative;
+  font-weight: 600;
+}
+.important-list-boleto li::before {
+  content: "❗";
+  position: absolute;
+  left: 0;
+  color: var(--naranja-boleto);
+}
+
+.contact-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  justify-content:center;
+  margin-top:16px;
+}
+.contact-link{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 22px;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:700;
+  color:white;
+  transition:0.2s;
+  box-shadow:0 6px 14px rgba(0,0,0,.1);
+}
+.contact-link:hover{transform:translateY(-3px);filter:brightness(1.05);}
+.cl-fb{background:#1877F2;}
+.cl-wa{background:#25D366;}
+.cl-ig{background:linear-gradient(45deg,#405DE6,#C13584,#FD1D1D);}
+.cl-web{background:linear-gradient(90deg,var(--blue),var(--purple));}
+
+.nutricion{
+  margin-top:28px;
+  background:linear-gradient(135deg,#ffffff,#f0f4ff);
+  border-radius:var(--radius-xl);
+  padding:22px 20px;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+.nutricion h2{
+  font-size:1.25rem;
+  font-weight:900;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.nutricion p{
+  color:var(--muted);
+  font-weight:600;
+  margin-top:6px;
+}
+
+footer{
+  text-align:center;
+  margin-top:24px;
+  padding:20px 0;
+  font-size:.8rem;
+  color:var(--muted);
+  font-weight:600;
+  border-top:1px solid rgba(0,0,0,.05);
+}
+
+/* Páginas de evento */
+.pagina-evento{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:var(--bg);
+  z-index:1000;
+  overflow-y:auto;
+}
+.pag-hero{
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  padding:50px 20px 40px;
+  text-align:center;
+  position:relative;
+}
+.pag-hero.primaria-hero{
+  background:linear-gradient(135deg, var(--primaria-color), var(--primaria-dark));
+}
+.pag-hero.kinder-hero{
+  background:linear-gradient(135deg, var(--kinder-color), var(--kinder-dark));
+}
+.pag-hero-icon{
+  font-size:4rem;
+  color:white;
+  margin-bottom:16px;
+  text-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+.pag-hero h2{
+  font-size:clamp(1.8rem,5vw,2.5rem);
+  font-weight:900;
+  color:white;
+  margin-bottom:12px;
+}
+.pag-hero-time{
+  display:inline-block;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(8px);
+  padding:10px 24px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:1.1rem;
+  color:white;
+}
+.pag-hero-time i{margin-right:8px;}
+.pag-body{
+  max-width:800px;
+  margin:0 auto;
+  padding:30px 20px 50px;
+}
+.pag-image{
+  border-radius:var(--radius-xl);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  margin-bottom:28px;
+}
+.pag-image img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+  display:block;
+}
+.pag-content{
+  background:white;
+  border-radius:var(--radius-xl);
+  padding:32px;
+  box-shadow:var(--shadow);
+}
+.info-card{
+  background:linear-gradient(135deg, #f8f9ff, #ffffff);
+  border-radius:20px;
+  padding:20px;
+  margin-bottom:24px;
+  border-left:4px solid var(--blue);
+}
+.info-card h3{
+  font-size:1.1rem;
+  font-weight:900;
+  color:var(--blue);
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.info-card h3 i{font-size:1.2rem;}
+.info-card p{
+  line-height:1.6;
+  color:var(--text);
+  margin-bottom:8px;
+}
+.info-card .highlight{
+  background:rgba(10,132,255,.1);
+  padding:10px 14px;
+  border-radius:12px;
+  margin-top:12px;
+  font-weight:700;
+  font-size:0.9rem;
+  color:var(--blue);
+}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+  gap:15px;
+  margin-top:16px;
+}
+.info-item{
+  background:var(--bg);
+  border-radius:16px;
+  padding:14px;
+  text-align:center;
+}
+.info-item i{
+  font-size:1.4rem;
+  color:var(--orange);
+  margin-bottom:8px;
+  display:block;
+}
+.info-item strong{
+  display:block;
+  font-size:0.85rem;
+  color:var(--muted);
+}
+.info-item span{
+  font-weight:800;
+  font-size:1rem;
+  color:var(--text);
+}
+.pag-content p{
+  line-height:1.6;
+  margin-bottom:12px;
+  color:var(--text);
+}
+.pag-content strong{color:var(--blue);}
+.btn-cerrar-modern{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  background:white;
+  color:var(--blue);
+  width:52px;
+  height:52px;
+  border-radius:999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-size:1.3rem;
+  box-shadow:0 8px 24px rgba(0,0,0,.15);
+  transition:0.2s;
+  z-index:1001;
+  border:none;
+}
+.btn-cerrar-modern:hover{
+  transform:scale(1.1);
+  background:var(--orange);
+  color:white;
+}
+@media(max-width:640px){
+  .pag-hero{padding:40px 20px 30px;}
+  .pag-hero-icon{font-size:3rem;}
+  .pag-content{padding:24px;}
+  .info-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo-box">
+        <img src="logo.png" alt="Logo Colegio Tlahtoani" onerror="this.style.display='none'">
+      </div>
+      <div>
+        <div class="school">Colegio Tlahtoani</div>
+        <div class="subtitle">Festival Fin de Ciclo – El Gran Show Man</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-title">
+        <h1>El Gran Show Man</h1>
+        <div class="badge">🎪 Festival de Fin de Ciclo 🎭</div>
+        <div class="date-info">
+          <span class="date-badge-cal"><i class="fas fa-calendar-alt"></i> 25 de Junio 2026</span>
+          <span class="date-badge-loc"><i class="fas fa-map-marker-alt"></i> Teatro Experimental de Jalisco</span>
+        </div>
+      </div>
+      <div class="cover">
+        <img src="imagen.jpg" alt="El Gran Show Man Festival">
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>🎟️ Festivales</h2>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Festival Primaria -->
+      <div class="day-card primaria-card" onclick="mostrarPagina('festival-primaria')">
+        <div class="day-top">
+          🎭 Festival 
+          <span class="mini-tag" style="background:#FF6B6B;">🎪 PRIMARIA</span>
+        </div>
+        <div class="content">
+          <div class="apple-block">
+            <div class="apple-block-title">
+              <span><i class="fas fa-fire" style="color:#FF6B6B; margin-right:6px;"></i> ¡Gran Espectáculo!</span>
+              <span class="apple-pill primaria-pill"><i class="far fa-clock"></i> 2:30 p.m.</span>
+            </div>
+            <div class="apple-item primaria-item"><i class="fas fa-music"></i> Danza y música</div>
+            <div class="apple-item primaria-item"><i class="fas fa-theater-masks"></i> Teatro y actuación</div>
+            <div class="apple-item primaria-item"><i class="fas fa-users"></i> Participación de todos los grados</div>
+            <div class="apple-item primaria-item"><i class="fas fa-shoe-prints"></i> Baile de cierre de ciclo</div>
+            <button class="btn-apple primaria-btn">Ver detalles del Festival <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Festival Kínder -->
+      <div class="day-card kinder-card" onclick="mostrarPagina('festival-kinder')">
+        <div class="day-top">
+          🎭 Festival 
+          <span class="mini-tag" style="background:#4ECDC4;">🎈 KÍNDER</span>
+        </div>
+        <div class="content">
+          <div class="apple-block">
+            <div class="apple-block-title">
+              <span><i class="fas fa-child" style="color:#4ECDC4; margin-right:6px;"></i> ¡Diversión y Color!</span>
+              <span class="apple-pill kinder-pill"><i class="far fa-clock"></i> 12:00 p.m.</span>
+            </div>
+            <div class="apple-item kinder-item"><i class="fas fa-music"></i> Danzas y canciones</div>
+            <div class="apple-item kinder-item"><i class="fas fa-users"></i> Presentaciones grupales</div>
+            <div class="apple-item kinder-item"><i class="fas fa-flag-checkered"></i> Clausura</div>
+            <div class="apple-item kinder-item"><i class="fas fa-shoe-prints"></i> Baile de cierre de ciclo</div>
+            <button class="btn-apple kinder-btn">Ver detalles del Festival <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Boletos Digitales -->
+  <div class="tickets-section">
+    <div class="tickets-header">
+      <h2><i class="fas fa-ticket-alt"></i> ¡BOLETOS DIGITALES!</h2>
+      <p>Instrucciones para tu acceso al festival</p>
+    </div>
+
+    <div class="extra-ticket-info">
+      <h4>🎟️ Boleto extra</h4>
+      <div class="price">$100 MXN</div>
+      <p>Si deseas ingresar a un familiar o acompañante adicional, el costo del boleto extra es de $100 pesos. Solicítalo en la coordinación del colegio.</p>
+    </div>
+
+    <div class="steps-container-boleto">
+      <div class="step-boleto step-boleto-1">
+        <div class="step-number-boleto">1</div>
+        <div class="step-icon-boleto">📱</div>
+        <h3>Recibe tu boleto</h3>
+        <p>El colegio te enviará por WhatsApp un mensaje con tu boleto digital personalizado.</p>
+      </div>
+      
+      <div class="step-boleto step-boleto-2">
+        <div class="step-number-boleto">2</div>
+        <div class="step-icon-boleto">📲</div>
+        <h3>Prepáralo antes</h3>
+        <p>Necesitarás internet para abrir el enlace del boleto al llegar al evento.</p>
+        <p><strong>Recomendación:</strong> Abre el boleto antes de salir de casa.</p>
+      </div>
+      
+      <div class="step-boleto step-boleto-3">
+        <div class="step-number-boleto">3</div>
+        <div class="step-icon-boleto">🔍</div>
+        <h3>Escaneo y acceso</h3>
+        <p>Forma en fila y muestra el código QR en pantalla completa para que lo escanee la maestra.</p>
+      </div>
+    </div>
+    
+    <div class="important-section-boleto">
+      <h3>⚠️ Requisitos Importantes</h3>
+      <ul class="important-list-boleto">
+        <li><strong>Solo boletos digitales:</strong> No se aceptan impresos ni capturas</li>
+        <li><strong>Conexión activa:</strong> El boleto debe cargarse al momento</li>
+        <li><strong>Uso único:</strong> Cada boleto solo permite un acceso válido</li>
+        <li><strong>No compartir:</strong> El sistema detectará boletos ya utilizados</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Mapa con imagen clickeable -->
+  <section class="section">
+    <div class="section-head">
+      <h2>🗺️ Ubicación</h2>
+    </div>
+    <a href="https://maps.app.goo.gl/PNioPCHRUosMTs128?g_st=iw" target="_blank" style="text-decoration: none;">
+      <div class="mapa-wrap">
+        <img src="mapa.jpg" alt="Mapa de ubicación - Teatro Experimental de Jalisco">
+      </div>
+    </a>
+    <div style="text-align:center; margin-top:12px;">
+      <a href="https://maps.app.goo.gl/PNioPCHRUosMTs128?g_st=iw" target="_blank" class="btn-modern">
+        <i class="fas fa-map-marked-alt"></i> Abrir en Google Maps
+      </a>
+    </div>
+  </section>
+
+  <!-- Redes sociales -->
+  <section class="nutricion">
+    <h2>Síguenos en redes</h2>
+    <p>Más información, sorpresas y momentos del festival</p>
+    <div class="contact-grid">
+      <a href="http://facebook.com/profile.php?id=100068328885670&mibextid=LQQJ4d" target="_blank" class="contact-link cl-fb"><i class="fab fa-facebook-f"></i> Facebook</a>
+      <a href="https://chatwith.io/es/s/63b7348567162" target="_blank" class="contact-link cl-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <a href="https://www.instagram.com/colegiotlahtoanii/" target="_blank" class="contact-link cl-ig"><i class="fab fa-instagram"></i> Instagram</a>
+      <a href="https://colegiotlahtoani.com/" target="_blank" class="contact-link cl-web"><i class="fas fa-globe"></i> Web Oficial</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Colegio Tlahtoani · Festival Fin de Ciclo 2026</p>
+    <p style="margin-top:6px;">🎪 ¡Los esperamos con todo el corazón! El show debe continuar ✨</p>
+  </footer>
+</div>
+
+<!-- Página: Festival Primaria -->
+<div id="pagina-festival-primaria" class="pagina-evento">
+  <div class="pag-hero primaria-hero">
+    <div class="pag-hero-icon">🎭</div>
+    <h2>🎪 Festival - Primaria <span style="font-size:1.2rem; background:#FF6B6B; padding:4px 12px; border-radius:999px; margin-left:10px;">GRADOS 1° a 6°</span></h2>
+    <div class="pag-hero-time"><i class="fas fa-clock"></i> 2:30 p.m.</div>
+  </div>
+  <div class="pag-body">
+    <div class="pag-image">
+      <img src="https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Festival primaria">
+    </div>
+    <div class="pag-content">
+      <div class="info-card">
+        <h3><i class="fas fa-info-circle"></i> Información del evento</h3>
+        <div class="info-grid">
+          <div class="info-item"><i class="fas fa-calendar-day"></i><strong>Fecha</strong><span>25 Junio 2026</span></div>
+          <div class="info-item"><i class="fas fa-clock"></i><strong>Hora</strong><span>2:30 p.m.</span></div>
+          <div class="info-item"><i class="fas fa-users"></i><strong>Participantes</strong><span>Primaria (1° a 6°)</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3><i class="fas fa-list-ul"></i> Presentaciones</h3>
+        <p>• Danza y música</p>
+        <p>• Teatro y actuación</p>
+        <p>• Participación de todos los grados</p>
+        <p>• Baile de cierre de ciclo</p>
+      </div>
+    </div>
+  </div>
+  <button class="btn-cerrar-modern" onclick="ocultarPaginas()"><i class="fas fa-times"></i></button>
+</div>
+
+<!-- Página: Festival Kínder -->
+<div id="pagina-festival-kinder" class="pagina-evento">
+  <div class="pag-hero kinder-hero">
+    <div class="pag-hero-icon">🎭</div>
+    <h2>🎈 Festival - Kínder <span style="font-size:1.2rem; background:#4ECDC4; padding:4px 12px; border-radius:999px; margin-left:10px;">PREESCOLAR</span></h2>
+    <div class="pag-hero-time"><i class="fas fa-clock"></i> 12:00 p.m.</div>
+  </div>
+  <div class="pag-body">
+    <div class="pag-image">
+      <img src="https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Festival kínder">
+    </div>
+    <div class="pag-content">
+      <div class="info-card">
+        <h3><i class="fas fa-info-circle"></i> Información del evento</h3>
+        <div class="info-grid">
+          <div class="info-item"><i class="fas fa-calendar-day"></i><strong>Fecha</strong><span>25 Junio 2026</span></div>
+          <div class="info-item"><i class="fas fa-clock"></i><strong>Hora</strong><span>12:00 p.m.</span></div>
+          <div class="info-item"><i class="fas fa-users"></i><strong>Participantes</strong><span>Kínder (Preescolar)</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3><i class="fas fa-list-ul"></i> Presentaciones</h3>
+        <p>• Danzas y canciones</p>
+        <p>• Presentaciones grupales</p>
+        <p>• Clausura</p>
+        <p>• Baile de cierre de ciclo</p>
+      </div>
+    </div>
+  </div>
+  <button class="btn-cerrar-modern" onclick="ocultarPaginas()"><i class="fas fa-times"></i></button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+  AOS.init({ once: true, duration: 600 });
+  
+  window.addEventListener('load', () => {
+    confetti({ particleCount: 100, spread: 70, origin: { y: 0.55 }, colors: ['#0a84ff', '#7c3aed', '#ff9f0a', '#ffd166'] });
+  });
+
+  function mostrarPagina(id) {
+    document.querySelectorAll('.pagina-evento').forEach(p => p.style.display = 'none');
+    const el = document.getElementById('pagina-' + id);
+    if(el) { 
+      el.style.display = 'block'; 
+      document.body.style.overflow = 'hidden'; 
+      window.scrollTo(0,0);
+    }
+  }
+  function ocultarPaginas() {
+    document.querySelectorAll('.pagina-evento').forEach(p => p.style.display = 'none');
+    document.body.style.overflow = 'auto';
+  }
+</script>
+</body>
+</html>
